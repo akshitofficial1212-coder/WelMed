@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="WelMed - Patient Clinical Memory & Medication Adherence">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="WelMed">
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>WelMed</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body style="margin: 0; background-color: #F8FAFC;">
+  <script src="flutter_bootstrap.js" async></script>
+
+  <script>
+    // ── WelMed Service Worker & Notification Bootstrap ────────────────────────
+    // Registers the Service Worker so Chrome can fire notifications even when
+    // the WelMed tab is in the background. Also bridges SW notification-click
+    // events back into the Flutter app via a CustomEvent.
+
+    (function () {
+      'use strict';
+
+      // 1. Register the Service Worker
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/welmed_sw.js', { scope: '/' })
+            .then(function (reg) {
+              console.log('[WelMed SW] Registered, scope:', reg.scope);
+            })
+            .catch(function (err) {
+              console.warn('[WelMed SW] Registration failed:', err);
+            });
+        });
+
+        // 2. Listen for messages FROM the Service Worker
+        //    (fired when user taps a notification while tab is in background)
+        navigator.serviceWorker.addEventListener('message', function (event) {
+          var msg = event.data || {};
+          if (msg.type === 'NOTIFICATION_TAP' && msg.payload) {
+            // Dispatch a CustomEvent that the Dart JS-interop listener picks up
+            window.dispatchEvent(new CustomEvent('welmed_notification_tap', {
+              detail: msg.payload
+            }));
+          }
+        });
+      }
+
+      // 3. Global helpers called by Dart via dart:js_interop @JS() bindings
+      window.welmedShowNotification = function (title, body, payload, isAlarm) {
+        var iconUrl = new URL('icons/Icon-192.png', window.location.href).href;
+        if (!('serviceWorker' in navigator)) return;
+        navigator.serviceWorker.ready.then(function (reg) {
+          reg.showNotification(title, {
+            body: body,
+            icon: iconUrl,
+            badge: iconUrl,
+            tag: 'welmed-' + (payload || 'general'),
+            renotify: true,
+            data: { payload: payload || 'checklist', isAlarm: !!isAlarm },
+            vibrate: isAlarm ? [200, 100, 200, 100, 200] : [200],
+            requireInteraction: !!isAlarm
+          }).catch(function () {
+            // Fallback: direct Notification API
+            if (typeof Notification !== 'undefined' &&
+                Notification.permission === 'granted') {
+              new Notification(title, {
+                body: body,
+                icon: iconUrl,
+                tag: 'welmed-' + (payload || 'general')
+              });
+            }
+          });
+        }).catch(function () {
+          if (typeof Notification !== 'undefined' &&
+              Notification.permission === 'granted') {
+            new Notification(title, { body: body, icon: iconUrl });
+          }
+        });
+      };
+
+      // Allows Dart to register a tap-callback via @JS('welmedAddTapListener')
+      window.welmedAddTapListener = function (dartCallback) {
+        window.addEventListener('welmed_notification_tap', function (event) {
+          dartCallback(event.detail || 'checklist');
+        });
+      };
+
+      // 4. Request notification permission early (on first meaningful interaction)
+      //    Chrome requires a user gesture for the first request.
+      //    We hook into the first click/keydown on the page.
+      var _permRequested = false;
+      function requestPermissionOnce() {
+        if (_permRequested) return;
+        _permRequested = true;
+        if (typeof Notification !== 'undefined' &&
+            Notification.permission === 'default') {
+          Notification.requestPermission().then(function (perm) {
+            console.log('[WelMed] Notification permission:', perm);
+          });
+        }
+      }
+      document.addEventListener('click',   requestPermissionOnce, { once: true });
+      document.addEventListener('keydown', requestPermissionOnce, { once: true });
+
+    })();
+  </script>
+</body>
+</html>

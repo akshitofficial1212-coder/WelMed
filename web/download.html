@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Download WelMed â€“ Patient Clinical Memory & Medication Adherence App for Android." />
+  <meta name="theme-color" content="#922B20" />
+  <title>Download WelMed</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+
+  <style>
+    /* â”€â”€ Reset & Base â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:       #922B20;
+      --red-dark:  #7B241C;
+      --red-light: #F9EBEA;
+      --cream:     #FBFBE2;
+      --text:      #1A1A2E;
+      --muted:     #6B7280;
+      --border:    #E5E7EB;
+      --shadow:    0 4px 24px rgba(146,43,32,.12);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* â”€â”€ Nav â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 6px rgba(0,0,0,.06);
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .nav-brand img {
+      height: 36px;
+      width: 36px;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+    .nav-brand span {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: -.3px;
+    }
+    .nav-open-app {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: .5rem 1.1rem;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s;
+    }
+    .nav-open-app:hover { background: var(--red-dark); }
+
+    /* â”€â”€ Hero â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 1.5rem 2rem;
+    }
+
+    .app-icon {
+      width: 110px;
+      height: 110px;
+      border-radius: 26px;
+      object-fit: contain;
+      background: #fff;
+      padding: 10px;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--red);
+      letter-spacing: -.5px;
+      margin-bottom: .5rem;
+    }
+
+    .hero .tagline {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 420px;
+      line-height: 1.6;
+      margin-bottom: 2.2rem;
+    }
+
+    /* â”€â”€ Download Card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+    .download-card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 2.2rem 2rem;
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto 2rem;
+    }
+
+    .platform-label {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 1.2rem;
+    }
+
+    .android-icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    .version-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.4rem;
+    }
+    .version-badge {
+      background: var(--red-light);
+      color: var(--red);
+      font-size: .78rem;
+      font-weight: 700;
+      padding: .3rem .75rem;
+      border-radius: 999px;
+    }
+    .meta-text {
+      font-size: .82rem;
+      color: var(--muted);
+    }
+
+    .download-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      background: var(--red);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: .95rem 1.5rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      width: 100%;
+      transition: background .2s, transform .1s, box-shadow .2s;
+      box-shadow: 0 4px 14px rgba(146,43,32,.35);
+    }
+    .download-btn:hover {
+      background: var(--red-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(146,43,32,.4);
+    }
+    .download-btn:active { transform: translateY(0); }
+
+    .download-btn svg { flex-shrink: 0; }
+
+    /* â”€â”€ Install Steps â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+    .steps {
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto 3rem;
+      text-align: left;
+    }
+    .steps h3 {
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 1rem;
+    }
+    .step {
+      display: flex;
+      gap: .85rem;
+      align-items: flex-start;
+      margin-bottom: .85rem;
+    }
+    .step-num {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--red-light);
+      color: var(--red);
+      font-size: .82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-text {
+      font-size: .92rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .step-text strong { color: var(--red); }
+
+    /* â”€â”€ Features strip â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .75rem;
+      max-width: 520px;
+      margin: 0 auto 3rem;
+      padding: 0 1rem;
+    }
+    .feature-pill {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: .45rem 1rem;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+    }
+
+    /* â”€â”€ Footer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: .8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    footer a { color: var(--red); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* â”€â”€ Responsive â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.9rem; }
+      .app-icon { width: 88px; height: 88px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <a class="nav-brand" href="/">
+      <img src="icons/Icon-192.png" alt="WelMed logo" />
+      <span>WelMed</span>
+    </a>
+    <a class="nav-open-app" href="/">Open Web App</a>
+  </nav>
+
+  <!-- Hero -->
+  <main class="hero">
+
+    <img class="app-icon" src="icons/Icon-512.png" alt="WelMed App Icon" />
+
+    <h1>Download WelMed</h1>
+    <p class="tagline">
+      Your personal clinical memory & medication adherence companion.
+      Available now for Android.
+    </p>
+
+    <!-- Download Card -->
+    <div class="download-card">
+      <div class="platform-label">
+        <!-- Android robot icon -->
+        <svg class="android-icon" viewBox="0 0 24 24" fill="#3DDC84" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7.5 17.5a.5.5 0 0 1-.5-.5V11h10v6a.5.5 0 0 1-.5.5h-9zm-2-9A1.5 1.5 0 0 0 4 10v4a1.5 1.5 0 0 0 3 0v-4A1.5 1.5 0 0 0 5.5 8.5zm13 0A1.5 1.5 0 0 0 17 10v4a1.5 1.5 0 0 0 3 0v-4a1.5 1.5 0 0 0-1.5-1.5zM8.5 5.1 7.1 3.7a.5.5 0 0 1 .7-.7l1.6 1.6A5.98 5.98 0 0 1 12 4c.91 0 1.76.21 2.53.58L16.2 3a.5.5 0 0 1 .7.7L15.5 5.1A5.99 5.99 0 0 1 18 10H6a5.99 5.99 0 0 1 2.5-4.9zM10 7.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1zm4 0a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1zM7.5 18.5h1V21a.5.5 0 0 0 1 0v-2.5h5V21a.5.5 0 0 0 1 0v-2.5h1a1.5 1.5 0 0 0 1.5-1.5V11H6v6a1.5 1.5 0 0 0 1.5 1.5z"/>
+        </svg>
+        Android APK
+      </div>
+
+      <div class="version-row">
+        <span class="version-badge">v1.2.0</span>
+        <span class="meta-text">Requires Android 7.0+</span>
+      </div>
+
+      <a class="download-btn" href="welmed.apk" download="welmed-v1.2.0.apk">
+        <!-- Download icon -->
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Download APK (Free)
+      </a>
+    </div>
+
+    <!-- Install Steps -->
+    <div class="steps">
+      <h3>How to install</h3>
+
+      <div class="step">
+        <span class="step-num">1</span>
+        <p class="step-text">Tap the button above to download <strong>welmed-v1.2.0.apk</strong> to your Android device.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <p class="step-text">Open your <strong>Files</strong> app, navigate to <strong>Downloads</strong>, and tap the APK.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <p class="step-text">If prompted, enable <strong>Install from Unknown Sources</strong> in your device settings and proceed.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">4</span>
+        <p class="step-text">Tap <strong>Install</strong> and launch WelMed â€” your medication companion is ready! ðŸ’Š</p>
+      </div>
+    </div>
+
+    <!-- Feature Pills -->
+    <div class="features">
+      <span class="feature-pill">ðŸ’Š Medication Tracking</span>
+      <span class="feature-pill">ðŸ”” Smart Reminders</span>
+      <span class="feature-pill">ðŸ©º Clinical Memory</span>
+      <span class="feature-pill">ðŸ“„ PDF Reports</span>
+      <span class="feature-pill">ðŸ”’ Private & Secure</span>
+      <span class="feature-pill">ðŸ“´ Works Offline</span>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>Â© 2026 WelMed Â· <a href="/">Open Web App</a> Â· <a href="mailto:support@welmed.ai.studio">Contact Support</a></p>
+    <p style="margin-top:.4rem; font-size:.75rem;">
+      By downloading you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+    </p>
+  </footer>
+
+</body>
+</html>
+
